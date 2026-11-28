@@ -93,6 +93,13 @@ body.present{--controls:0px}
 .example-reveals summary:focus-visible{outline:3px solid white;outline-offset:3px}
 .example-reveals p{padding:8px 10px;line-height:1.4}
 
+/* Life Codex prompt */
+.codex-prompt{margin-top:16px;max-width:80ch}
+.codex-prompt summary{color:var(--accent);cursor:pointer;font-weight:750;width:fit-content}
+.codex-prompt :is(summary,textarea):focus-visible{outline:3px solid white;outline-offset:3px}
+.codex-prompt textarea{display:block;width:100%;height:min(30vh,260px);margin-top:10px;padding:12px;border:1px solid #9c90c8;border-radius:8px;background:#15152a;color:inherit;font:inherit;resize:vertical}
+.codex-prompt [role="status"]{display:inline-block;margin-inline-start:8px}
+
 /* Workshop overview */
 .overview-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,1vw,13px);list-style:none;margin:0;padding:0}
 .overview-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(6px,1vw,14px);align-items:baseline;border-inline-start:3px solid #b4a3ff;border-radius:8px;background:#20203e;padding:clamp(8px,1.05vw,16px);font-size:clamp(.94rem,1.45vw,1.4rem)}
@@ -382,6 +389,8 @@ const reflectionExamples = {
   ]
 };
 
+const lifeCodexPrompt = "Create a personal Life Codex and a six-week action plan for a student aged 10–17. Write in clear, natural language that the student could say aloud. Use the student’s answers below. If an answer is blank, leave it out of the Codex. Do not invent experiences, strengths, or promises on their behalf.\n\nMY SEVEN DISCOVERIES\n\n1. Strengths I have shown\n   I showed [strength] when I [what I did].\n   The evidence is [a specific detail that shows the strength].\n\n2. What matters to me\n   Who matters to me? [person’s role]\n   What matters to me? [value]\n   How do I show it? [specific action]\n\n3. My one-year curiosity\n   Something I would love to explore: [interest]\n   Why am I curious about it? [reason]\n\n4. My six-week practice\n   I choose to practise [skill or interest] because [reason].\n   I can already [starting point].\n   I will notice progress when [what I’ll see, make, or be able to do].\n   I can practise for [minutes] minutes, [number] times a week.\n\n5. Words that help me act\n   When I get stuck, I can tell myself [helpful words].\n\n6. My restart plan\n   What might interrupt my plan? [likely obstacle]\n   How will I restart? [small action and when I’ll do it]\n\n7. Support and weekly review\n   I can request help with [what I need and who could help].\n   After or when [daily cue], I will [practice action].\n   I will review my progress [day or time].\n\nCREATE TWO SECTIONS\n\nMy Life Codex\nWrite a short first-person guide using the answers above. Connect my mission to why it matters to me. Include the strength I can draw on, the words that help me act, and how I can restart when practice is interrupted, if I supplied those answers.\n\nMy Six-Week Action Plan\nCreate exactly six weeks that build toward my own sign of progress. For each week, give me one specific activity I can do in my available time and one quick way to check my progress. Make the activities specific to my chosen skill or interest.\n\nWeek 1: Make a small first attempt and keep a record.\nWeek 2: Practise one part that needs attention.\nWeek 3: Try a variation or a slightly harder version.\nWeek 4: Get specific feedback or compare my work with a useful example.\nWeek 5: Use what I’ve learned in a small task or project.\nWeek 6: Compare my first and latest attempts, then choose a next step.\n\nEnd with one action I can take in the next 24 hours. Keep the activities safe, realistic, and easy to start.";
+
 function renderSlide(slide,index) {
   const n = index + 1;
   const ch = chapterFor(n <= core ? n : slide.go[0]);
@@ -411,6 +420,14 @@ function renderSlide(slide,index) {
     ).join("")}</div>`;
   }
   if (slide.reading) body += '<button type="button" class="branch reading-reveal" aria-controls="reading-photo-1 reading-photo-2">Reveal first image</button><p class="reading-caption" role="status"></p>';
+  if (n === 28) {
+    body += `<details class="codex-prompt">
+      <summary>AI prompt for my Life Codex</summary>
+      <textarea id="codex-prompt-text" readonly aria-label="Life Codex AI prompt">${escapeText(lifeCodexPrompt)}</textarea>
+      <button type="button" class="branch" id="copy-codex-prompt">Copy prompt</button>
+      <span id="codex-copy-status" role="status"></span>
+    </details>`;
+  }
   if (slide.go) body += `<button type="button" class="branch" data-go="${slide.go[0]}">${slide.go[1]} <span aria-hidden="true">${n > core ? "↩" : "↗"}</span></button>`;
   const photos = {
     1: ["slide-1-image", "A boy reaches toward a glowing mirror filled with symbols of ideas and achievement."],
@@ -594,7 +611,20 @@ $("deck").addEventListener("click",event=>{
   choice.setAttribute("aria-pressed",String(!wasSelected));
 });
 
+$("copy-codex-prompt").addEventListener("click", async () => {
+  const prompt = $("codex-prompt-text");
+  try {
+    await navigator.clipboard.writeText(prompt.value);
+    $("codex-copy-status").textContent = "Prompt copied.";
+  } catch {
+    prompt.focus();
+    prompt.select();
+    $("codex-copy-status").textContent = "Prompt selected. Use your device’s Copy command.";
+  }
+});
+
 document.addEventListener("keydown",event=>{
+  if (event.target instanceof HTMLTextAreaElement) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   const key = event.key.toLowerCase();
   if (key==="arrowright" || key==="arrowleft") {
