@@ -85,6 +85,13 @@ nav>button:hover,#restore:hover{background:#40375f}
 #restore{position:fixed;z-index:2;right:10px;bottom:10px}
 body.present{--controls:0px}
 
+/* Workshop overview */
+.overview-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,1vw,13px);list-style:none;margin:0;padding:0}
+.overview-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(6px,1vw,14px);align-items:baseline;border-inline-start:3px solid #b4a3ff;border-radius:8px;background:#20203e;padding:clamp(8px,1.05vw,16px);font-size:clamp(.94rem,1.45vw,1.4rem)}
+.overview-list li span{color:#e0daf5;font-size:.78em;white-space:nowrap}
+.overview-time{color:var(--accent);font-weight:750;margin-bottom:12px}
+@media(max-width:740px){.overview-list{grid-template-columns:1fr}}
+
 /* Chapter title cards */
 .chapter-card .story{border-inline-start:4px solid var(--accent);padding-inline-start:clamp(16px,4vw,60px)}
 .chapter-card-label{color:var(--accent);font:750 clamp(.84rem,1.5vw,1.2rem)/1.4 ui-monospace,monospace;letter-spacing:.14em;margin-bottom:16px}
@@ -367,19 +374,41 @@ function renderChapter(ch) {
   </section>`;
 }
 
-// The sequence includes title cards. Activity links still use original slide numbers.
+function renderOverview() {
+  const minutes = [5,10,10,10,10,15];
+  const total = minutes.reduce((sum, duration) => sum + duration, 0);
+  const items = chapterNames.slice(1).map((name, i) =>
+    `<li><span aria-hidden="true">${chapterNumber(i + 1)}</span><strong>${escapeText(name)}</strong><span>${minutes[i]} min</span></li>`
+  ).join("");
+  return `<section class="scene" id="workshop-overview" data-ch="0" aria-labelledby="overview-title" hidden>
+    <div class="frame">
+      <header><span>FUTUREPRENEUR  /  SPARK HUB</span><span>MIND POWER</span></header>
+      <div class="stage">
+        <div class="story">
+          <h1 id="overview-title" tabindex="-1">The Mind Power Journey</h1>
+          <p class="overview-time">${total} minutes</p>
+          <ol class="overview-list">${items}</ol>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// The sequence includes the overview and title cards. Activity links still use original slide numbers.
 const route = [];
 $("deck").innerHTML = slides.map((slide, i) => {
   const ch = chapterFor(i + 1);
   const startsChapter = ch > 0 && i === chapterEnds[ch - 1];
+  const overview = i === chapterEnds[0];
+  if (overview) route.push({ id: "workshop-overview", label: "Workshop overview. The Mind Power Journey" });
   if (startsChapter) {
     route.push({ id: `chapter-${ch}`, label: `Chapter ${chapterNumber(ch)}. ${chapterNames[ch]}` });
   }
   if (i < core) route.push({ id: `slide-${i + 1}`, label: `${i+1}. ${slide.t}` });
-  return (startsChapter ? renderChapter(ch) : "") + renderSlide(slide, i);
+  return (overview ? renderOverview() : "") + (startsChapter ? renderChapter(ch) : "") + renderSlide(slide, i);
 }).join("");
 const slideScenes = slides.map((_, i) => $(`slide-${i + 1}`));
-const scenes = [...slideScenes, ...chapterNames.slice(1).map((_, i) => $(`chapter-${i + 1}`))];
+const scenes = [...slideScenes, ...chapterNames.slice(1).map((_, i) => $(`chapter-${i + 1}`)), $("workshop-overview")];
 const routeIndices = route.map(({ id }) => scenes.indexOf($(id)));
 const routePositions = new Map(routeIndices.map((sceneIndex, position) => [sceneIndex, position]));
 const readingSlide = $("slide-6");
