@@ -473,8 +473,8 @@ function renderOverview() {
 
 // The sequence includes the overview and title cards. Activity links still use original slide numbers.
 const route = [];
-// Slide 35 was reachable only from the removed slide 15.
-const removedSlides = new Set([3, 14, 15, 35]);
+// Optional slides 32, 35, and 39 were linked only from removed slides.
+const removedSlides = new Set([3, 14, 15, 22, 25, 26, 29, 32, 35, 39]);
 $("deck").innerHTML = slides.map((slide, i) => {
   const ch = chapterFor(i + 1);
   const startsChapter = ch > 0 && i === chapterEnds[ch - 1];
