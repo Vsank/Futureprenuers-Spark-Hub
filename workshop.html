@@ -85,6 +85,13 @@ nav>button:hover,#restore:hover{background:#40375f}
 #restore{position:fixed;z-index:2;right:10px;bottom:10px}
 body.present{--controls:0px}
 
+/* Reflection example reveals */
+.example-reveals{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:16px}
+.example-reveals details{min-width:0;flex:1 1 180px}
+.example-reveals summary{color:var(--accent);cursor:pointer;padding:8px 10px;border:1px solid #9c90c887;border-radius:8px;background:#20203e;font-weight:700}
+.example-reveals summary:focus-visible{outline:3px solid white;outline-offset:3px}
+.example-reveals p{padding:8px 10px;line-height:1.4}
+
 /* Workshop overview */
 .overview-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,1vw,13px);list-style:none;margin:0;padding:0}
 .overview-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(6px,1vw,14px);align-items:baseline;border-inline-start:3px solid #b4a3ff;border-radius:8px;background:#20203e;padding:clamp(8px,1.05vw,16px);font-size:clamp(.94rem,1.45vw,1.4rem)}
@@ -313,6 +320,65 @@ function waves() {
   }).join("")}<figcaption>Illustrative patterns • Frequency bands vary by convention</figcaption></figure>`;
 }
 
+const reflectionExamples = {
+  "15": [
+    [
+      "Helped someone",
+      "I showed a new student where to go when they looked lost."
+    ],
+    [
+      "Figured something out",
+      "My tower kept falling. I made the base wider and it stayed up."
+    ],
+    [
+      "Kept going",
+      "I kept missing a basketball shot, so I moved closer and tried again."
+    ]
+  ],
+  "16": [
+    [
+      "Patience",
+      "I showed patience when I helped my cousin learn a game. The evidence is I explained it again and gave them a turn to try."
+    ],
+    [
+      "Creativity",
+      "I showed creativity when our group needed a costume. The evidence is I made one with cardboard and spare fabric."
+    ],
+    [
+      "Persistence",
+      "I showed persistence when my paper plane kept diving. The evidence is I changed the folds and tested it again."
+    ]
+  ],
+  "17": [
+    [
+      "Fairness",
+      "Fairness matters to me. During a game, I make sure everyone gets a turn."
+    ],
+    [
+      "Kindness",
+      "Kindness matters to me. If someone is sitting alone at lunch, I ask if they’d like company."
+    ],
+    [
+      "Responsibility",
+      "Responsibility matters to me. If I promise to bring the group’s supplies, I pack them the night before."
+    ]
+  ],
+  "18": [
+    [
+      "Coding a game",
+      "Little Voice: “I can’t code a game.” Curious Mind: “How could I make one character move?”"
+    ],
+    [
+      "Speaking in class",
+      "Little Voice: “I’ll go blank if I speak.” Curious Mind: “Could I practise my first sentence aloud?”"
+    ],
+    [
+      "Learning to draw",
+      "Little Voice: “I can’t draw faces.” Curious Mind: “Could I start by sketching one eye?”"
+    ]
+  ]
+};
+
 function renderSlide(slide,index) {
   const n = index + 1;
   const ch = chapterFor(n <= core ? n : slide.go[0]);
@@ -336,6 +402,12 @@ function renderSlide(slide,index) {
   }
   const prompt = slide.private ? "Write privately or share if you choose." : slide.p;
   if (prompt) body += `<p class="prompt">${escapeText(prompt)}</p>`;
+  const examplesForSlide = reflectionExamples[n];
+  if (examplesForSlide) {
+    body += `<div class="example-reveals" role="group" aria-label="Examples">${examplesForSlide.map(([label, text]) =>
+      `<details name="slide-${n}-example"><summary>${escapeText(label)}</summary><p>${escapeText(text)}</p></details>`
+    ).join("")}</div>`;
+  }
   if (slide.reading) body += '<button type="button" class="branch reading-reveal" aria-controls="reading-photo-1 reading-photo-2">Reveal first image</button><p class="reading-caption" role="status"></p>';
   if (slide.go) body += `<button type="button" class="branch" data-go="${slide.go[0]}">${slide.go[1]} <span aria-hidden="true">${n > core ? "↩" : "↗"}</span></button>`;
   const photos = {
