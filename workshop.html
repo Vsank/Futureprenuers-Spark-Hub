@@ -88,9 +88,6 @@ nav>button:hover,#restore:hover{background:#40375f}
 #restore{position:fixed;z-index:2;right:10px;bottom:10px}
 body.present{--controls:0px}
 
-.student-task{max-width:68ch;margin-bottom:16px;padding:12px 14px;border-inline-start:3px solid var(--accent);background:#20203e;border-radius:8px;font-size:clamp(1rem,1.45vw,1.3rem);line-height:1.4}
-.student-task p+p{margin-top:7px}
-.student-task strong{color:var(--accent)}
 
 /* Reflection example reveals */
 .example-reveals{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:16px}
@@ -327,12 +324,6 @@ function waves() {
   }).join("")}<figcaption>Illustrative patterns • Frequency bands vary by convention</figcaption></figure>`;
 }
 
-const reflectionTasks = {
-  15: ["Think of a time you helped someone, figured something out, or kept going. Pick one moment.", "One or two sentences about what happened and what you did."],
-  16: ["Look back at the moment you picked. What strength did you show? Look for a detail that shows it.", "Finish all three lines: “I showed …,” “when I …,” and “the evidence is …”"],
-  17: ["Think of who or what matters to you. Pick one value and a choice that would show it.", "One value and one specific action: “___ matters to me. I show it when I ___.”"]
-};
-
 const reflectionExamples = {
   "15": [
     [
@@ -401,10 +392,6 @@ function renderSlide(slide,index) {
   if (slide.hero) body += `<p class="hero-text">${escapeText(slide.hero)}</p>`;
   if (slide.center) body += art(slide.center,slide.alt);
   if (slide.lines) body += slide.lines.map((line,i)=>`<p class="cue" style="--i:${i}">${escapeText(line)}</p>`).join("");
-  const task = reflectionTasks[n];
-  if (task) {
-    body += `<div class="student-task"><p><strong>What to do</strong> · ${escapeText(task[0])}</p><p><strong>What to write</strong> · ${escapeText(task[1])}</p></div>`;
-  }
   if (slide.c) body += cards(slide.c);
   if (slide.list) body += `<ol class="list">${slide.list.map((line,i)=>`<li><button type="button" class="tile choice" aria-pressed="false" style="--i:${i}">${escapeText(line)}</button></li>`).join("")}</ol>`;
   if (slide.waves) body += waves();
