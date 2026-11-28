@@ -56,32 +56,67 @@ details[open] summary{margin-bottom:10px}
  <p>Turn what you know about yourself into a six-week plan for something you want to improve or explore.</p>
 </header>
 <form id="codex-form" autocomplete="off">
- <section class="panel" aria-labelledby="goal-title">
-  <h2 id="goal-title">Your six-week mission</h2>
+ <p class="hint">Use the answers from your workshop notes. Only your six-week practice topic is required. Leave out names and contact details.</p>
+ <section class="panel" aria-labelledby="discovery-1">
+  <h2 id="discovery-1">01 · Strengths I have shown</h2>
   <div class="fields">
-   <div><label for="mode">I want to</label><select id="mode"><option>Improve a skill</option><option>Explore an interest</option></select></div>
-   <div><label for="topic">What will you work on? (required)</label><input id="topic" required maxlength="100" placeholder="e.g. drawing comic faces"></div>
-   <div><label for="why">Why does it matter to you?</label><textarea id="why" maxlength="280" placeholder="e.g. I want to draw my own comic."></textarea></div>
-   <div><label for="current">What can you do already?</label><textarea id="current" maxlength="280" placeholder="e.g. I can sketch a face from the front."></textarea></div>
-   <div><label for="evidence">What would show progress?</label><textarea id="evidence" maxlength="280" placeholder="e.g. Draw the same expression from two angles."></textarea></div>
-   <div><label for="interest">What else would you like to explore this year?</label><textarea id="interest" maxlength="280" placeholder="e.g. telling stories through art"></textarea></div>
+   <div><label for="strength">I showed ___</label><textarea id="strength" maxlength="280"></textarea></div>
+   <div><label for="strengthMoment">when I ___</label><textarea id="strengthMoment" maxlength="280"></textarea></div>
+   <div><label for="strengthEvidence">The evidence is ___</label><textarea id="strengthEvidence" maxlength="280"></textarea></div>
   </div>
  </section>
- <section class="panel" aria-labelledby="reflection-title">
-  <h2 id="reflection-title">What helps you grow?</h2>
-  <p class="hint">You can skip any question here. Use roles like “a friend” or “a teacher” and leave out names and contact details.</p>
+ <section class="panel" aria-labelledby="discovery-2">
+  <h2 id="discovery-2">02 · What matters to me</h2>
   <div class="fields">
-   <div><label for="strength">A strength you’ve shown</label><textarea id="strength" maxlength="280" placeholder="e.g. I stayed patient while explaining a game."></textarea></div>
-   <div><label for="value">A value that matters to you</label><textarea id="value" maxlength="280" placeholder="e.g. Fairness. I make sure everyone gets a turn."></textarea></div>
-   <div><label for="words">Words that help you act</label><textarea id="words" maxlength="180" placeholder="e.g. I can try a rough version first."></textarea></div>
-   <div><label for="restart">How will you restart if you miss practice?</label><textarea id="restart" maxlength="280" placeholder="e.g. I’ll try for five minutes after breakfast."></textarea></div>
-   <div><label for="support">Who could help, and how?</label><textarea id="support" maxlength="280" placeholder="e.g. A friend can tell me which drawing is clearer."></textarea></div>
-   <div><label for="cue">When will you practise or review?</label><textarea id="cue" maxlength="180" placeholder="e.g. After school. Review on Sunday."></textarea></div>
-   <div><label for="minutes">Minutes per session</label><select id="minutes"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
-   <div><label for="sessions">Sessions per week</label><select id="sessions"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+   <div><label for="people">Who matters to me?</label><textarea id="people" maxlength="280"></textarea></div>
+   <div><label for="value">What matters to me?</label><textarea id="value" maxlength="280"></textarea></div>
+   <div><label for="valueAction">How do I show it?</label><textarea id="valueAction" maxlength="280"></textarea></div>
   </div>
-  <div class="actions"><button class="primary">Build my Codex</button></div>
  </section>
+ <section class="panel" aria-labelledby="discovery-3">
+  <h2 id="discovery-3">03 · My one-year curiosity</h2>
+  <div class="fields">
+   <div><label for="interest">Something I would love to explore</label><textarea id="interest" maxlength="280"></textarea></div>
+   <div><label for="interestWhy">Why am I curious about it?</label><textarea id="interestWhy" maxlength="280"></textarea></div>
+  </div>
+ </section>
+ <section class="panel" aria-labelledby="discovery-4">
+  <h2 id="discovery-4">04 · My six-week practice</h2>
+  <div class="fields">
+   <div><label for="topic">I choose to practise ___ (required)</label><input id="topic" required maxlength="100"></div>
+   <div><label for="why">because ___</label><textarea id="why" maxlength="280"></textarea></div>
+   <div><label for="evidence">I will notice progress when ___</label><textarea id="evidence" maxlength="280"></textarea></div>
+  </div>
+ </section>
+ <section class="panel" aria-labelledby="discovery-5">
+  <h2 id="discovery-5">05 · Words that help me act</h2>
+  <div class="fields">
+   <div><label for="words">Words that help me act</label><textarea id="words" maxlength="280"></textarea></div>
+  </div>
+ </section>
+ <section class="panel" aria-labelledby="discovery-6">
+  <h2 id="discovery-6">06 · My restart plan</h2>
+  <div class="fields">
+   <div><label for="interruption">What might interrupt your plan?</label><textarea id="interruption" maxlength="280"></textarea></div>
+   <div><label for="restart">How will you restart?</label><textarea id="restart" maxlength="280"></textarea></div>
+  </div>
+ </section>
+ <section class="panel" aria-labelledby="discovery-7">
+  <h2 id="discovery-7">07 · Support and weekly review</h2>
+  <div class="fields">
+   <div><label for="support">I can request help with ___</label><textarea id="support" maxlength="280"></textarea></div>
+   <div><label for="cue">After / when ___</label><textarea id="cue" maxlength="280"></textarea></div>
+   <div><label for="practiceAction">I will ___</label><textarea id="practiceAction" maxlength="280"></textarea></div>
+   <div><label for="review">When will I review my progress?</label><textarea id="review" maxlength="280"></textarea></div>
+  </div>
+ </section>
+ <details class="panel"><summary>Practice settings</summary><div class="fields">
+<div><label for="mode">I want to</label><select id="mode"><option>Improve a skill</option><option>Explore an interest</option></select></div>
+<div><label for="current">What can you do already?</label><textarea id="current" maxlength="280" placeholder="e.g. I can sketch a face from the front."></textarea></div>
+<div><label for="minutes">Minutes per session</label><select id="minutes"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+<div><label for="sessions">Sessions per week</label><select id="sessions"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+ </div></details>
+ <div class="actions"><button class="primary">Build my Codex</button></div>
 </form>
 <details class="panel" id="ai">
  <summary>Personalise with AI</summary>
@@ -110,13 +145,116 @@ details[open] summary{margin-bottom:10px}
 "use strict";
 const $ = id => document.getElementById(id);
 const form = $("codex-form");
-const keys = ["mode","topic","why","current","evidence","interest","strength","value","words","restart","support","cue","minutes","sessions"];
-const labels = {
-  topic:"My six-week mission", why:"Why it matters", current:"Where I’m starting",
-  evidence:"How I’ll notice progress", interest:"My one-year curiosity", strength:"A strength I’ve shown",
-  value:"What matters to me", words:"Words that help me act", restart:"My restart plan",
-  support:"My support", cue:"My practice and review cue"
-};
+const discoveries = [
+  {
+    "title": "Strengths I have shown",
+    "fields": [
+      [
+        "strength",
+        "I showed ___"
+      ],
+      [
+        "strengthMoment",
+        "when I ___"
+      ],
+      [
+        "strengthEvidence",
+        "The evidence is ___"
+      ]
+    ]
+  },
+  {
+    "title": "What matters to me",
+    "fields": [
+      [
+        "people",
+        "Who matters to me?"
+      ],
+      [
+        "value",
+        "What matters to me?"
+      ],
+      [
+        "valueAction",
+        "How do I show it?"
+      ]
+    ]
+  },
+  {
+    "title": "My one-year curiosity",
+    "fields": [
+      [
+        "interest",
+        "Something I would love to explore"
+      ],
+      [
+        "interestWhy",
+        "Why am I curious about it?"
+      ]
+    ]
+  },
+  {
+    "title": "My six-week practice",
+    "fields": [
+      [
+        "topic",
+        "I choose to practise ___"
+      ],
+      [
+        "why",
+        "because ___"
+      ],
+      [
+        "evidence",
+        "I will notice progress when ___"
+      ]
+    ]
+  },
+  {
+    "title": "Words that help me act",
+    "fields": [
+      [
+        "words",
+        "Words that help me act"
+      ]
+    ]
+  },
+  {
+    "title": "My restart plan",
+    "fields": [
+      [
+        "interruption",
+        "What might interrupt your plan?"
+      ],
+      [
+        "restart",
+        "How will you restart?"
+      ]
+    ]
+  },
+  {
+    "title": "Support and weekly review",
+    "fields": [
+      [
+        "support",
+        "I can request help with ___"
+      ],
+      [
+        "cue",
+        "After / when ___"
+      ],
+      [
+        "practiceAction",
+        "I will ___"
+      ],
+      [
+        "review",
+        "When will I review my progress?"
+      ]
+    ]
+  }
+];
+const keys = [...discoveries.flatMap(({fields}) => fields.map(([key]) => key)), "mode", "current", "minutes", "sessions"];
 let promptInputs = null;
 
 function answers() {
@@ -183,6 +321,9 @@ function offlinePlan(a) {
     activities[0].check = "Write what you noticed and one follow-up question.";
   }
   if (a.current) activities[0].check += ` Compare it with where you’re starting: ${a.current}`;
+  if (a.cue) activities[0].activity += ` Start at your chosen cue: ${a.cue}`;
+  if (a.practiceAction) activities[1].activity += ` Use the action you chose: ${a.practiceAction}`;
+  if (a.review) activities[5].check += ` Review at the time you chose: ${a.review}`;
   if (a.support) activities[3].activity += ` Use the help you identified: ${a.support}`;
   if (a.evidence) activities[5].check += ` Check for your own sign of progress: ${a.evidence}`;
   return {
@@ -204,14 +345,16 @@ function display(data, a, origin) {
   const reflections = $("reflections");
   reflections.replaceChildren();
   addText(reflections,"p",data.codex,"output-text");
-  for (const [key,label] of Object.entries(labels)) {
-    if (!a[key]) continue;
-    const line = document.createElement("p");
-    addText(line,"strong",label + " · ");
-    line.append(a[key]);
-    line.className = "output-text";
-    reflections.append(line);
-  }
+  discoveries.forEach(({title, fields}, i) => {
+    const completed = fields.filter(([key]) => a[key]);
+    if (completed.length === 0) return;
+    addText(reflections, "h3", `${String(i + 1).padStart(2, "0")} · ${title}`);
+    for (const [key, label] of completed) {
+      const line = addText(reflections, "p", "", "output-text");
+      addText(line, "strong", label + " · ");
+      line.append(a[key]);
+    }
+  });
   const plan = $("plan");
   plan.replaceChildren();
   data.weeks.forEach((week,i) => {
