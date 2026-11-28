@@ -325,7 +325,6 @@ function renderSlide(slide,index) {
   }
   const prompt = slide.private ? "Write privately or share if you choose." : slide.p;
   if (prompt) body += `<p class="prompt">${escapeText(prompt)}</p>`;
-  if (n === 14) body += '<a class="branch" style="display:inline-block" href="https://chatgpt.com/s/i_6b0aa6754b5081919f616d80ac7cedcf" target="_blank" rel="noopener noreferrer">Open shared ChatGPT link</a>';
   if (slide.reading) body += '<button type="button" class="branch reading-reveal" aria-controls="reading-photo-1 reading-photo-2">Reveal first image</button><p class="reading-caption" role="status"></p>';
   if (slide.go) body += `<button type="button" class="branch" data-go="${slide.go[0]}">${slide.go[1]} <span aria-hidden="true">${n > core ? "↩" : "↗"}</span></button>`;
   const photos = {
