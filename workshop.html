@@ -274,6 +274,12 @@ for (const [returnTo,younger,older] of examples) {
 const $ = id => document.getElementById(id);
 const escapeText = text => text.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
 const core = 30;
+// Keep original slide IDs for activity links and number the visible main slides.
+const removedSlides = new Set([3, 14, 15, 22, 25, 26, 29, 32, 35, 39]);
+const numberedSlides = slides.slice(0, core)
+  .map((_, i) => i + 1)
+  .filter(n => !removedSlides.has(n));
+const slideNumbers = new Map(numberedSlides.map((n, i) => [n, i + 1]));
 const chapterEnds = [3,7,14,18,22,26,30];
 const chapterNames = [
   "",
@@ -384,7 +390,7 @@ function renderSlide(slide,index) {
   const n = index + 1;
   const ch = chapterFor(n <= core ? n : slide.go[0]);
   const chapterLabel = `MIND POWER   /   CHAPTER ${chapterNumber(ch)}${ch ? " — " + chapterNames[ch] : ""}`;
-  const folio = n <= core ? String(n).padStart(2,"0") : "00";
+  const folio = slideNumbers.has(n) ? chapterNumber(slideNumbers.get(n)) : "";
   let body = "";
   if (slide.hero) body += `<p class="hero-text">${escapeText(slide.hero)}</p>`;
   if (slide.center) body += art(slide.center,slide.alt);
@@ -426,7 +432,7 @@ function renderSlide(slide,index) {
     : slide.a ? art(slide.a) : "";
   return `<section class="scene ${slide.hero ? "hero" : ""}" id="slide-${n}" data-ch="${ch}" aria-labelledby="title-${n}" ${n===1?"":"hidden"}>
     <div class="frame">
-      <header><span>FUTUREPRENEUR  /  SPARK HUB</span><span>${escapeText(chapterLabel)}</span><span>${folio} / 30</span></header>
+      <header><span>FUTUREPRENEUR  /  SPARK HUB</span><span>${escapeText(chapterLabel)}</span>${folio ? `<span>${folio} / ${numberedSlides.length}</span>` : ""}</header>
       <div class="stage ${visual?"with-art":""}">
         <div class="story ${slide.center?"center":""}">
           <h1 id="title-${n}" tabindex="-1">${escapeText(slide.t)}</h1>${body}
@@ -473,8 +479,6 @@ function renderOverview() {
 
 // The sequence includes the overview and title cards. Activity links still use original slide numbers.
 const route = [];
-// Optional slides 32, 35, and 39 were linked only from removed slides.
-const removedSlides = new Set([3, 14, 15, 22, 25, 26, 29, 32, 35, 39]);
 $("deck").innerHTML = slides.map((slide, i) => {
   const ch = chapterFor(i + 1);
   const startsChapter = ch > 0 && i === chapterEnds[ch - 1];
@@ -484,7 +488,7 @@ $("deck").innerHTML = slides.map((slide, i) => {
     route.push({ id: `chapter-${ch}`, label: `Chapter ${chapterNumber(ch)}. ${chapterNames[ch]}` });
   }
   const includeSlide = !removedSlides.has(i + 1);
-  if (includeSlide && i < core) route.push({ id: `slide-${i + 1}`, label: `${i+1}. ${slide.t}` });
+  if (includeSlide && i < core) route.push({ id: `slide-${i + 1}`, label: `${slideNumbers.get(i + 1)}. ${slide.t}` });
   return (overview ? renderOverview() : "") + (startsChapter ? renderChapter(ch) : "") + (includeSlide ? renderSlide(slide, i) : "");
 }).join("");
 const slideScenes = slides.map((_, i) => $(`slide-${i + 1}`));
