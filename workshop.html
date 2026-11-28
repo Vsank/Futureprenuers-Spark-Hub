@@ -51,9 +51,6 @@ h1:focus{outline:none}
 .list .tile{width:100%;white-space:pre-wrap;padding:.47em .74em}
 .art{display:block;width:100%;max-height:64vh}
 .photo{object-fit:contain}
-#slide-19 .character-pair{display:flex;justify-content:center;gap:clamp(8px,2vw,24px);min-width:0}
-#slide-19 .character-pair img{width:min(45%,130px);height:clamp(84px,18vh,156px)}
-@media(max-width:740px){#slide-19 .character-pair{grid-row:1}}
 #slide-6 .story{text-align:center}
 #slide-6 :is(h1,.prompt){margin-inline:auto}
 #slide-6 .reading-image{width:min(100%,105vh,1080px);max-height:58vh;margin:12px auto 0}
@@ -424,12 +421,7 @@ function renderSlide(slide,index) {
     13: ["slide-13-image", "The golden-halo Curious Mind cartoon studies a tiny galaxy." ]
   };
   const photo = photos[n];
-  const characters = n === 19 ? [photos[12], photos[13]] : null;
-  const visual = characters
-    ? `<div class="character-pair">${characters.map(([id, alt]) =>
-      `<img class="art photo" src="${$(id).content.textContent}" alt="${escapeText(alt)}">`
-    ).join("")}</div>`
-    : photo
+  const visual = photo
     ? `<img class="art photo" src="${$(photo[0]).content.textContent}" alt="${escapeText(photo[1])}">`
     : slide.a ? art(slide.a) : "";
   return `<section class="scene ${slide.hero ? "hero" : ""}" id="slide-${n}" data-ch="${ch}" aria-labelledby="title-${n}" ${n===1?"":"hidden"}>
@@ -481,6 +473,8 @@ function renderOverview() {
 
 // The sequence includes the overview and title cards. Activity links still use original slide numbers.
 const route = [];
+// Slide 35 was reachable only from the removed slide 15.
+const removedSlides = new Set([14, 15, 35]);
 $("deck").innerHTML = slides.map((slide, i) => {
   const ch = chapterFor(i + 1);
   const startsChapter = ch > 0 && i === chapterEnds[ch - 1];
@@ -489,8 +483,9 @@ $("deck").innerHTML = slides.map((slide, i) => {
   if (startsChapter) {
     route.push({ id: `chapter-${ch}`, label: `Chapter ${chapterNumber(ch)}. ${chapterNames[ch]}` });
   }
-  if (i < core) route.push({ id: `slide-${i + 1}`, label: `${i+1}. ${slide.t}` });
-  return (overview ? renderOverview() : "") + (startsChapter ? renderChapter(ch) : "") + renderSlide(slide, i);
+  const includeSlide = !removedSlides.has(i + 1);
+  if (includeSlide && i < core) route.push({ id: `slide-${i + 1}`, label: `${i+1}. ${slide.t}` });
+  return (overview ? renderOverview() : "") + (startsChapter ? renderChapter(ch) : "") + (includeSlide ? renderSlide(slide, i) : "");
 }).join("");
 const slideScenes = slides.map((_, i) => $(`slide-${i + 1}`));
 const scenes = [...slideScenes, ...chapterNames.slice(1).map((_, i) => $(`chapter-${i + 1}`)), $("workshop-overview")];
