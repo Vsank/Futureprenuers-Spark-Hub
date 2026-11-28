@@ -47,8 +47,6 @@ h1:focus{outline:none}
 .choice[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 0 24px #aea3ff40}
 .branch{margin-top:20px;border:1px solid transparent;border-radius:99px;padding:.72em 1.1em;background:var(--accent);color:#19172b;font:800 .87rem/1.2 ui-monospace,monospace}
 .branch:hover{background:white}
-.inks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.inks button{font-weight:900;font-size:clamp(1.08rem,5vw,5rem);color:var(--ink);text-align:center;padding:.45em .1em}
 .list{display:grid;gap:6px;list-style:none;margin:0;padding:0}
 .list .tile{width:100%;white-space:pre-wrap;padding:.47em .74em}
 .art{display:block;width:100%;max-height:64vh}
@@ -198,7 +196,7 @@ const slides = [
   {t:"Let's get to know you", c:[["01 / AGE","10–12 or 13–17?"],["02 / CHALLENGE","Starting, speaking, mistakes or focus?"],["03 / GOAL","What would you like to get better at?"]], p:"Choose your answers in chat or the meeting poll."},
   {t:"Choose your adventure", c:[["YOUR SPACE","Notebook or private student workbook"],["YOUR CHOICE","Share only what you want to share"],["YOUR MISSION","Collect seven discoveries"]], p:"Keep a notebook or open your private student workspace."},
   {t:"Don't think about a pink elephant", a:"portal", lines:["Do NOT picture it.","What appeared in your mind?","Reveal after responses"], go:[31,"REVEAL ELEPHANT"]},
-  {t:"Can you beat your autopilot?", ink:["RED","BLUE","GREEN","YELLOW","PURPLE","RED"], p:"Say the INK COLOUR, not the word."},
+  {t:"Can you beat your autopilot?", p:"Say the INK COLOUR, not the word."},
   {t:"What do you see?", center:"illusion", alt:"Two horizontal lines with differently angled ends.", p:"Look for five seconds. What did you notice first?"},
   {t:"Your secret mission", a:"journal", hero:"A book only you can write.", p:"What might go inside your Life Codex?"},
   {t:"How does your mind work?", a:"diagram", c:[["CONSCIOUS","Deliberate thinking: notice, question, choose"],["SUBCONSCIOUS","Automatic learned patterns and habits"],["BODY","Actions and physical reactions"]], p:"Teaching metaphor, not literal brain anatomy."},
@@ -246,7 +244,6 @@ const $ = id => document.getElementById(id);
 const escapeText = text => text.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
 const core = 30;
 const chapterEnds = [3,7,14,18,22,26,30];
-const inkColors = ["#28B9CE","#F0BE62","#E66D7B","#A891FF","#2BA879","#F0BE62"];
 
 function art(id, label) {
   const attrs = label ? `role="img" aria-label="${escapeText(label)}"` : 'aria-hidden="true"';
@@ -285,7 +282,6 @@ function renderSlide(slide,index) {
   if (slide.center) body += art(slide.center,slide.alt);
   if (slide.lines) body += slide.lines.map((line,i)=>`<p class="cue" style="--i:${i}">${escapeText(line)}</p>`).join("");
   if (slide.c) body += cards(slide.c);
-  if (slide.ink) body += `<div class="inks">${slide.ink.map((word,i)=>`<button type="button" class="tile choice" aria-pressed="false" style="--ink:${inkColors[i]}">${word}</button>`).join("")}</div>`;
   if (slide.list) body += `<ol class="list">${slide.list.map((line,i)=>`<li><button type="button" class="tile choice" aria-pressed="false" style="--i:${i}">${escapeText(line)}</button></li>`).join("")}</ol>`;
   if (slide.waves) body += waves();
   const prompt = slide.private ? "Write privately or share if you choose." : slide.p;
